@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Gym — PT Studio Hurghada | Demo by Ahmed Atallah</title>
+  <meta name="author" content="Ahmed Atallah" />
+  <meta name="description" content="Fitness Gym (PT Studio) in Florenza, Hurghada. Modern machines, clean training environment, Day Passes for visitors, and Personal & Online Coaching with Coach Mamdouh." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              400: '#E8C872',
+              500: '#D4AF37',
+              600: '#B8962E',
+            },
+            dark: {
+              900: '#0A0A0A',
+              800: '#111111',
+              700: '#181818',
+              600: '#222222',
+            }
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            ar: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #0A0A0A; }
+    html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+    html[lang="ar"] .font-display { font-family: 'Cairo', sans-serif; font-weight: 700; }
+
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #F5E6A3 50%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37, #B8962E);
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
+    }
+    .card-hover {
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+    .nav-blur {
+      backdrop-filter: blur(16px);
+      background: rgba(10, 10, 10, 0.88);
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, #090909 0%, #101010 55%, #0A0A0A 100%);
+    }
+    .grid-pattern {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    }
+    .section-fade {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .section-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans text-white antialiased">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-full border border-gold-500/60 flex items-center justify-center text-gold-500 font-display text-sm font-bold">FG</span>
+        <div class="leading-none">
+          <span class="font-display text-lg tracking-wider gold-gradient font-semibold block">Fitness Gym</span>
+          <span class="text-[10px] tracking-[0.25em] text-white/40 uppercase">PT Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+        <a href="#about" class="text-white/70 hover:text-gold-500 transition" data-i18n="nav_about">About</a>
+        <a href="#programs" class="text-white/70 hover:text-gold-500 transition" data-i18n="nav_programs">Training</a>
+        <a href="#coach" class="text-white/70 hover:text-gold-500 transition" data-i18n="nav_coach">Coaching</a>
+        <a href="#plans" class="text-white/70 hover:text-gold-500 transition" data-i18n="nav_plans">Plans</a>
+        <a href="#reviews" class="text-white/70 hover:text-gold-500 transition" data-i18n="nav_reviews">Reviews</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="lang-toggle" type="button" class="font-ar text-xs font-semibold px-3.5 py-2 rounded-full border border-white/15 hover:border-gold-500/60 text-white/85 hover:text-gold-400 transition">
+          العربية
+        </button>
+        <a href="https://wa.me/201011750047" target="_blank" rel="noopener" class="btn-gold text-dark-900 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full tracking-wide hidden sm:inline-block" data-i18n="nav_cta">
+          Book on WhatsApp
+        </a>
+        <!-- Mobile Menu Button -->
+        <button id="menu-btn" type="button" class="md:hidden text-white p-2" aria-label="Toggle menu">
+          <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-dark-900/98 border-t border-white/5">
+      <div class="px-6 py-4 flex flex-col gap-4 text-sm font-medium">
+        <a href="#about" class="text-white/70 hover:text-gold-500 transition py-1.5 mobile-link" data-i18n="nav_about">About</a>
+        <a href="#programs" class="text-white/70 hover:text-gold-500 transition py-1.5 mobile-link" data-i18n="nav_programs">Training</a>
+        <a href="#coach" class="text-white/70 hover:text-gold-500 transition py-1.5 mobile-link" data-i18n="nav_coach">Coaching</a>
+        <a href="#plans" class="text-white/70 hover:text-gold-500 transition py-1.5 mobile-link" data-i18n="nav_plans">Plans</a>
+        <a href="#reviews" class="text-white/70 hover:text-gold-500 transition py-1.5 mobile-link" data-i18n="nav_reviews">Reviews</a>
+        <a href="https://wa.me/201011750047" target="_blank" rel="noopener" class="btn-gold text-dark-900 text-center font-semibold px-6 py-3 rounded-full tracking-wide mt-2" data-i18n="nav_cta">
+          Book on WhatsApp
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 1. HERO ========== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-bg pt-24 pb-16">
+    <div class="absolute inset-0 grid-pattern pointer-events-none"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-gold-500/30 text-gold-400 text-xs font-medium tracking-wider mb-7">
+        <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+        <span data-i18n="hero_badge">Florenza, Hurghada · ★ 4.7 (91 Google Reviews)</span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-semibold leading-tight mb-6" data-i18n="hero_title">
+        Train Clean.<br />
+        <span class="gold-gradient">Build Real Strength.</span>
+      </h1>
+
+      <p class="text-white/70 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="hero_sub">
+        A spacious, modern PT studio in Hurghada equipped for serious strength, cardio, and transformation. Open all week with Day Passes for visitors and personalized coaching by Coach Mamdouh.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://wa.me/201011750047?text=Hello%20Fitness%20Gym%2C%20I%20would%20like%20to%20ask%20about%20membership%20and%20day%20passes." target="_blank" rel="noopener" class="btn-gold text-dark-900 font-semibold px-9 py-4 rounded-full text-sm sm:text-base tracking-wide" data-i18n="hero_btn1">
+          Message on WhatsApp
+        </a>
+        <a href="#plans" class="border border-white/25 hover:border-gold-500 text-white font-medium px-9 py-4 rounded-full text-sm sm:text-base tracking-wide transition" data-i18n="hero_btn2">
+          View Plans & Day Pass
+        </a>
+      </div>
+
+      <!-- Quick highlights strip -->
+      <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto text-left rtl:text-right">
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+          <p class="font-display text-2xl text-gold-500 font-semibold">4.7 / 5</p>
+          <p class="text-white/50 text-xs mt-1" data-i18n="stat_rating">91 Google Reviews</p>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+          <p class="font-display text-2xl text-gold-500 font-semibold">7 Days</p>
+          <p class="text-white/50 text-xs mt-1" data-i18n="stat_days">Open All Week</p>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+          <p class="font-display text-2xl text-gold-500 font-semibold">Day Pass</p>
+          <p class="text-white/50 text-xs mt-1" data-i18n="stat_pass">Tourist Friendly</p>
+        </div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+          <p class="font-display text-2xl text-gold-500 font-semibold">Free</p>
+          <p class="text-white/50 text-xs mt-1" data-i18n="stat_parking">On-site Parking</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 2. ABOUT ========== -->
+  <section id="about" class="py-20 md:py-28 bg-dark-900 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div class="section-fade">
+          <p class="text-gold-500 tracking-[0.25em] text-xs font-medium mb-4 uppercase" data-i18n="about_kicker">About Fitness Gym</p>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold mb-6 leading-tight" data-i18n="about_title">
+            Clean, Organized,<br />
+            <span class="gold-gradient">Built for Focus.</span>
+          </h2>
+          <p class="text-white/65 text-base sm:text-lg leading-relaxed mb-8" data-i18n="about_text">
+            Located in Florenza beside Arabia Talateen Street, Fitness Gym (PT Studio) is known for spotless hygiene, modern strength and cardio equipment, and a welcoming, motivating atmosphere. Whether you live in Hurghada or are visiting for a few days, you get everything you need for a focused workout.
+          </p>
+          <ul class="grid sm:grid-cols-2 gap-4 text-sm text-white/75">
+            <li class="flex items-center gap-3 bg-dark-800 border border-white/5 rounded-xl px-4 py-3">
+              <span class="text-gold-500 font-bold">✓</span>
+              <span data-i18n="feat_1">Modern Strength Machines</span>
+            </li>
+            <li class="flex items-center gap-3 bg-dark-800 border border-white/5 rounded-xl px-4 py-3">
+              <span class="text-gold-500 font-bold">✓</span>
+              <span data-i18n="feat_2">Dedicated Cardio Equipment</span>
+            </li>
+            <li class="flex items-center gap-3 bg-dark-800 border border-white/5 rounded-xl px-4 py-3">
+              <span class="text-gold-500 font-bold">✓</span>
+              <span data-i18n="feat_3">Spotless & Organized Space</span>
+            </li>
+            <li class="flex items-center gap-3 bg-dark-800 border border-white/5 rounded-xl px-4 py-3">
+              <span class="text-gold-500 font-bold">✓</span>
+              <span data-i18n="feat_4">Online & In-Gym Coaching</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section-fade">
+          <div class="bg-dark-800 border border-gold-500/20 rounded-3xl p-8 sm:p-10 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs uppercase tracking-widest text-gold-500 font-semibold" data-i18n="hours_kicker">Facility Overview</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-gold-500/10 text-gold-400 border border-gold-500/25" data-i18n="hours_badge">Open Daily</span>
+            </div>
+            <div class="space-y-5 text-sm">
+              <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                <span class="text-white/55" data-i18n="info_loc_label">Location</span>
+                <span class="font-medium text-right rtl:text-left" data-i18n="info_loc_val">Florenza, beside Arabia Talateen St</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                <span class="text-white/55" data-i18n="info_week_label">Sat – Thu</span>
+                <span class="font-medium">7:00 AM – 12:30 AM</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                <span class="text-white/55" data-i18n="info_fri_label">Friday</span>
+                <span class="font-medium">2:00 PM – 8:00 PM</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                <span class="text-white/55" data-i18n="info_park_label">Parking</span>
+                <span class="font-medium" data-i18n="info_park_val">Free Garage & Street Parking</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/55" data-i18n="info_access_label">Accessibility</span>
+                <span class="font-medium" data-i18n="info_access_val">Wheelchair Accessible Entrance</span>
+              </div>
+            </div>
+            <a href="https://wa.me/201011750047" target="_blank" rel="noopener" class="mt-8 block text-center border border-gold-500/50 hover:bg-gold-500 hover:text-dark-900 text-gold-400 font-semibold py-3.5 rounded-full text-sm transition" data-i18n="info_cta">
+              Ask About Today's Hours or Rates
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. TRAINING & SERVICES ========== -->
+  <section id="programs" class="py-20 md:py-28 bg-dark-800 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14 section-fade">
+        <p class="text-gold-500 tracking-[0.25em] text-xs font-medium mb-4 uppercase" data-i18n="prog_kicker">Training Options</p>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold mb-4" data-i18n="prog_title">
+          Everything You Need to <span class="gold-gradient">Progress</span>
+        </h2>
+        <p class="text-white/50 max-w-xl mx-auto text-sm sm:text-base" data-i18n="prog_sub">
+          Modern machines, structured guidance, and flexible options for locals and travelers in Hurghada.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="card-hover bg-dark-700 border border-white/5 rounded-2xl p-7 section-fade">
+          <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center text-gold-500 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2" data-i18n="p1_t">Muscle Building</h3>
+          <p class="text-white/55 text-sm leading-relaxed" data-i18n="p1_d">
+            Full range of modern resistance machines and free weights built for progressive strength and hypertrophy.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-hover bg-dark-700 border border-white/5 rounded-2xl p-7 section-fade">
+          <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center text-gold-500 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2" data-i18n="p2_t">Cardio Zone</h3>
+          <p class="text-white/55 text-sm leading-relaxed" data-i18n="p2_d">
+            Well-maintained cardio equipment to support endurance, fat loss, and active daily conditioning.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-hover bg-dark-700 border border-white/5 rounded-2xl p-7 section-fade">
+          <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center text-gold-500 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2" data-i18n="p3_t">Tourist Day Passes</h3>
+          <p class="text-white/55 text-sm leading-relaxed" data-i18n="p3_d">
+            Visiting Hurghada? Drop in for affordable single-session day passes with no long-term commitment.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card-hover bg-dark-700 border border-white/5 rounded-2xl p-7 section-fade">
+          <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/25 flex items-center justify-center text-gold-500 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2" data-i18n="p4_t">Online Classes & PT</h3>
+          <p class="text-white/55 text-sm leading-relaxed" data-i18n="p4_d">
+            Custom workout plans, nutrition guidance, and ongoing follow-up—both in person and online.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. COACHING ========== -->
+  <section id="coach" class="py-20 md:py-28 bg-dark-900 border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="bg-dark-800 border border-gold-500/25 rounded-3xl p-8 sm:p-12 section-fade">
+        <div class="grid md:grid-cols-3 gap-8 items-center">
+          <div class="flex flex-col items-center justify-center text-center md:border-r rtl:md:border-r-0 rtl:md:border-l border-white/10 md:pr-8 rtl:md:pr-0 rtl:md:pl-8">
+            <div class="w-24 h-24 rounded-full bg-gold-500/10 border-2 border-gold-500/50 flex items-center justify-center font-display text-3xl text-gold-400 font-bold mb-4">
+              CM
+            </div>
+            <h3 class="font-display text-2xl font-semibold" data-i18n="coach_name">Coach Mamdouh</h3>
+            <p class="text-gold-500 text-xs uppercase tracking-widest mt-1" data-i18n="coach_role">Bodybuilding & Nutrition</p>
+          </div>
+          <div class="md:col-span-2">
+            <p class="text-gold-500 tracking-[0.25em] text-xs font-medium mb-3 uppercase" data-i18n="coach_kicker">Personal Guidance</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold mb-4" data-i18n="coach_title">
+              Real Experience. Clear Results.
+            </h2>
+            <p class="text-white/65 text-sm sm:text-base leading-relaxed mb-6" data-i18n="coach_desc">
+              Frequently praised by members on Google Reviews for his respect, helpfulness, and deep knowledge in bodybuilding and nutrition. Book a 1-on-1 session or start an online follow-up tailored to your goals.
+            </p>
+            <a href="https://wa.me/201011750047?text=Hello%2C%20I%20would%20like%20to%20book%20personal%20training%20with%20Coach%20Mamdouh." target="_blank" rel="noopener" class="btn-gold inline-block text-dark-900 text-sm font-semibold px-7 py-3 rounded-full" data-i18n="coach_cta">
+              Book Coaching Session
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. PLANS ========== -->
+  <section id="plans" class="py-20 md:py-28 bg-dark-800 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14 section-fade">
+        <p class="text-gold-500 tracking-[0.25em] text-xs font-medium mb-4 uppercase" data-i18n="plans_kicker">Memberships & Passes</p>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold mb-4" data-i18n="plans_title">
+          Choose Your <span class="gold-gradient">Option</span>
+        </h2>
+        <p class="text-white/50 max-w-xl mx-auto text-sm sm:text-base" data-i18n="plans_sub">
+          Fair, value-for-money pricing. Message us on WhatsApp for current rates and offers.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Plan 1 -->
+        <div class="card-hover bg-dark-700 border border-white/5 rounded-2xl p-8 section-fade flex flex-col">
+          <p class="text-white/50 text-xs tracking-widest uppercase mb-2" data-i18n="pl1_tag">For Visitors & Tourists</p>
+          <h3 class="font-display text-3xl font-semibold mb-2" data-i18n="pl1_t">Day Pass</h3>
+          <p class="text-white/45 text-sm mb-8" data-i18n="pl1_s">Flexible single-day access</p>
+          <ul class="space-y-3 mb-10 text-sm text-white/75 flex-1">
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl1_f1">Full gym & cardio access</span></li>
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl1_f2">Clean, organized facility</span></li>
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl1_f3">Free parking on site</span></li>
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl1_f4">No long-term contract</span></li>
+          </ul>
+          <a href="https://wa.me/201011750047?text=Hello%2C%20what%20is%20the%20price%20for%20a%20Day%20Pass%3F" target="_blank" rel="noopener" class="block text-center border border-white/20 hover:border-gold-500 py-3.5 rounded-full text-sm font-medium transition" data-i18n="pl_btn">
+            Ask Rate on WhatsApp
+          </a>
+        </div>
+
+        <!-- Plan 2 -->
+        <div class="card-hover bg-dark-700 border-2 border-gold-500/50 rounded-2xl p-8 relative section-fade flex flex-col">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold-500 text-dark-900 text-[11px] font-bold px-4 py-1 rounded-full tracking-wide uppercase" data-i18n="pl2_badge">
+            Most Popular
+          </div>
+          <p class="text-gold-500 text-xs tracking-widest uppercase mb-2" data-i18n="pl2_tag">For Locals & Residents</p>
+          <h3 class="font-display text-3xl font-semibold mb-2" data-i18n="pl2_t">Monthly</h3>
+          <p class="text-white/45 text-sm mb-8" data-i18n="pl2_s">Consistent daily training</p>
+          <ul class="space-y-3 mb-10 text-sm text-white/75 flex-1">
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl2_f1">Unlimited access all week</span></li>
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl2_f2">All modern machines & weights</span></li>
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl2_f3">Cardio & muscle-building zone</span></li>
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl2_f4">Supportive training environment</span></li>
+          </ul>
+          <a href="https://wa.me/201011750047?text=Hello%2C%20I%20would%20like%20to%20know%20the%20Monthly%20Membership%20details." target="_blank" rel="noopener" class="btn-gold block text-center text-dark-900 py-3.5 rounded-full text-sm font-semibold" data-i18n="pl_btn">
+            Ask Rate on WhatsApp
+          </a>
+        </div>
+
+        <!-- Plan 3 -->
+        <div class="card-hover bg-dark-700 border border-white/5 rounded-2xl p-8 section-fade flex flex-col">
+          <p class="text-white/50 text-xs tracking-widest uppercase mb-2" data-i18n="pl3_tag">Custom Transformation</p>
+          <h3 class="font-display text-3xl font-semibold mb-2" data-i18n="pl3_t">PT & Online</h3>
+          <p class="text-white/45 text-sm mb-8" data-i18n="pl3_s">1:1 Coaching & Nutrition</p>
+          <ul class="space-y-3 mb-10 text-sm text-white/75 flex-1">
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl3_f1">Tailored workout program</span></li>
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl3_f2">Nutrition & diet guidance</span></li>
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl3_f3">In-gym or online follow-up</span></li>
+            <li class="flex items-center gap-3"><span class="text-gold-500">✓</span> <span data-i18n="pl3_f4">With Coach Mamdouh</span></li>
+          </ul>
+          <a href="https://wa.me/201011750047?text=Hello%2C%20I%20am%20interested%20in%20Personal%20Training%20or%20Online%20Coaching." target="_blank" rel="noopener" class="block text-center border border-white/20 hover:border-gold-500 py-3.5 rounded-full text-sm font-medium transition" data-i18n="pl_btn">
+            Ask Rate on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. GOOGLE REVIEWS ========== -->
+  <section id="reviews" class="py-20 md:py-28 bg-dark-900 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14 section-fade">
+        <p class="text-gold-500 tracking-[0.25em] text-xs font-medium mb-4 uppercase" data-i18n="rev_kicker">Verified Feedback</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold mb-3" data-i18n="rev_title">
+          Rated <span class="gold-gradient">4.7 / 5</span> on Google
+        </h2>
+        <p class="text-white/50 text-sm" data-i18n="rev_sub">Real highlights from 91 member and visitor reviews</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-dark-800 border border-white/5 rounded-2xl p-7 section-fade">
+          <div class="text-gold-500 text-sm mb-4">★★★★★</div>
+          <p class="text-white/75 text-sm leading-relaxed mb-5">
+            "The place is spacious, super clean, and equipped with modern machines. The trainers are professional and always ready to help."
+          </p>
+          <p class="text-white/40 text-xs uppercase tracking-wider" data-i18n="rev_lbl">Google Review</p>
+        </div>
+
+        <div class="bg-dark-800 border border-white/5 rounded-2xl p-7 section-fade">
+          <div class="text-gold-500 text-sm mb-4">★★★★★</div>
+          <p class="text-white/75 text-sm leading-relaxed mb-5">
+            "Very organized and clean inside. Enough cardio equipment and machines for muscle building. Mamdouh is very respectful and experienced."
+          </p>
+          <p class="text-white/40 text-xs uppercase tracking-wider" data-i18n="rev_lbl">Google Review</p>
+        </div>
+
+        <div class="bg-dark-800 border border-white/5 rounded-2xl p-7 section-fade">
+          <div class="text-gold-500 text-sm mb-4">★★★★★</div>
+          <p class="text-white/75 text-sm leading-relaxed mb-5">
+            "Visited a few times during my trip to Hurghada. Very nice gym and friendly people. Day passes available and affordable for tourists."
+          </p>
+          <p class="text-white/40 text-xs uppercase tracking-wider" data-i18n="rev_lbl">Google Review</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 7. CONTACT ========== -->
+  <section id="contact" class="py-20 md:py-28 bg-dark-800 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-start section-fade">
+        <div>
+          <p class="text-gold-500 tracking-[0.25em] text-xs font-medium mb-4 uppercase" data-i18n="con_kicker">Contact</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold mb-5" data-i18n="con_title">Ready to Train?</h2>
+          <p class="text-white/55 mb-8 leading-relaxed text-sm sm:text-base" data-i18n="con_sub">
+            Send a quick message on WhatsApp to ask about Day Passes, monthly rates, or personal training appointments.
+          </p>
+          <div class="space-y-5 text-sm">
+            <div class="flex items-start gap-4">
+              <span class="text-gold-500 text-lg leading-none mt-0.5">📍</span>
+              <div>
+                <p class="font-medium" data-i18n="info_loc_label">Location</p>
+                <p class="text-white/55 mt-0.5" data-i18n="info_loc_val">Florenza, beside Arabia Talateen St, Hurghada</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="text-gold-500 text-lg leading-none mt-0.5">📞</span>
+              <div>
+                <p class="font-medium" data-i18n="con_phone_lbl">Phone & WhatsApp</p>
+                <p class="text-white/55 mt-0.5" dir="ltr"><a href="tel:+201011750047" class="hover:text-gold-500 transition">010 11750047</a></p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="text-gold-500 text-lg leading-none mt-0.5">🕐</span>
+              <div>
+                <p class="font-medium" data-i18n="con_hours_lbl">Opening Hours</p>
+                <p class="text-white/55 mt-0.5" data-i18n="con_hours_val">Sat–Thu: 7:00 AM – 12:30 AM<br />Fri: 2:00 PM – 8:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" class="bg-dark-700 border border-white/5 rounded-2xl p-8 space-y-5">
+          <div>
+            <label for="f-name" class="block text-sm text-white/65 mb-2" data-i18n="f_name">Your Name</label>
+            <input id="f-name" type="text" required class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-500 transition" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="f-plan" class="block text-sm text-white/65 mb-2" data-i18n="f_plan">Interested In</label>
+            <select id="f-plan" class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-500 transition">
+              <option value="Day Pass">Day Pass (Visitor / Tourist)</option>
+              <option value="Monthly Membership">Monthly Membership</option>
+              <option value="Personal Training / Online Coaching">Personal Training / Online Coaching</option>
+              <option value="Gym Tour">Visit & Gym Tour</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-msg" class="block text-sm text-white/65 mb-2" data-i18n="f_msg">Message (Optional)</label>
+            <textarea id="f-msg" rows="3" class="w-full bg-dark-900 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-gold-500 transition" placeholder="Ask about prices, schedule, or coaching..."></textarea>
+          </div>
+          <button type="submit" class="btn-gold w-full text-dark-900 font-semibold py-3.5 rounded-full text-sm" data-i18n="f_btn">
+            Send via WhatsApp
+          </button>
+          <p class="text-center text-white/35 text-xs" data-i18n="f_note">
+            Opens WhatsApp directly with your message ready to send.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-12 bg-dark-900">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
+        <div class="font-display text-lg tracking-wider gold-gradient font-semibold">Fitness Gym — PT Studio</div>
+        <div class="flex flex-wrap justify-center gap-6 text-sm text-white/50">
+          <a href="#home" class="hover:text-gold-500 transition" data-i18n="nav_home">Home</a>
+          <a href="#about" class="hover:text-gold-500 transition" data-i18n="nav_about">About</a>
+          <a href="#programs" class="hover:text-gold-500 transition" data-i18n="nav_programs">Training</a>
+          <a href="#plans" class="hover:text-gold-500 transition" data-i18n="nav_plans">Plans</a>
+          <a href="#contact" class="hover:text-gold-500 transition" data-i18n="con_kicker">Contact</a>
+        </div>
+      </div>
+
+      <!-- Designer Credit -->
+      <div class="border-t border-white/10 pt-7">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left rtl:md:text-right">
+          <div>
+            <p class="text-white/40 text-[11px] tracking-widest uppercase mb-1">Designed & Developed by</p>
+            <p class="font-display text-base text-white">Ahmed Atallah</p>
+            <p class="text-white/50 text-xs mt-0.5">Web Designer & Frontend Developer</p>
+          </div>
+          <div class="text-xs text-white/50 space-y-1" dir="ltr">
+            <p><a href="tel:+201158454153" class="hover:text-gold-500 transition">01158454153</a></p>
+            <p><a href="mailto:ahmed.atallah.ib@gmail.com" class="hover:text-gold-500 transition">ahmed.atallah.ib@gmail.com</a></p>
+          </div>
+          <div class="text-[11px] text-white/30 max-w-xs text-center md:text-right rtl:md:text-left">
+            Preview website demo created for Fitness Gym (PT Studio).<br />
+            © 2026 Ahmed Atallah. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Designer Badge -->
+  <div class="fixed bottom-4 right-4 z-40">
+    <a href="https://ahmed-atallah.github.io/" target="_blank" rel="noopener"
+       class="flex items-center gap-2 bg-dark-800/95 border border-gold-500/40 text-gold-400 text-[11px] font-medium px-3.5 py-2 rounded-full shadow-lg backdrop-blur-md hover:bg-gold-500 hover:text-dark-900 transition">
+      <span class="w-1.5 h-1.5 bg-gold-500 rounded-full"></span>
+      Demo by Ahmed Atallah
+    </a>
+  </div>
+
+  <script>
+    // ===== Translations (EN / AR) =====
+    const i18n = {
+      en: {
+        nav_home: 'Home',
+        nav_about: 'About',
+        nav_programs: 'Training',
+        nav_coach: 'Coaching',
+        nav_plans: 'Plans',
+        nav_reviews: 'Reviews',
+        nav_cta: 'Book on WhatsApp',
+        hero_badge: 'Florenza, Hurghada · ★ 4.7 (91 Google Reviews)',
+        hero_title: 'Train Clean.<br /><span class="gold-gradient">Build Real Strength.</span>',
+        hero_sub: 'A spacious, modern PT studio in Hurghada equipped for serious strength, cardio, and transformation. Open all week with Day Passes for visitors and personalized coaching by Coach Mamdouh.',
+        hero_btn1: 'Message on WhatsApp',
+        hero_btn2: 'View Plans & Day Pass',
+        stat_rating: '91 Google Reviews',
+        stat_days: 'Open All Week',
+        stat_pass: 'Tourist Friendly',
+        stat_parking: 'On-site Parking',
+        about_kicker: 'About Fitness Gym',
+        about_title: 'Clean, Organized,<br /><span class="gold-gradient">Built for Focus.</span>',
+        about_text: 'Located in Florenza beside Arabia Talateen Street, Fitness Gym (PT Studio) is known for spotless hygiene, modern strength and cardio equipment, and a welcoming, motivating atmosphere. Whether you live in Hurghada or are visiting for a few days, you get everything you need for a focused workout.',
+        feat_1: 'Modern Strength Machines',
+        feat_2: 'Dedicated Cardio Equipment',
+        feat_3: 'Spotless & Organized Space',
+        feat_4: 'Online & In-Gym Coaching',
+        hours_kicker: 'Facility Overview',
+        hours_badge: 'Open Daily',
+        info_loc_label: 'Location',
+        info_loc_val: 'Florenza, beside Arabia Talateen St',
+        info_week_label: 'Sat – Thu',
+        info_fri_label: 'Friday',
+        info_park_label: 'Parking',
+        info_park_val: 'Free Garage & Street Parking',
+        info_access_label: 'Accessibility',
+        info_access_val: 'Wheelchair Accessible Entrance',
+        info_cta: "Ask About Today's Hours or Rates",
+        prog_kicker: 'Training Options',
+        prog_title: 'Everything You Need to <span class="gold-gradient">Progress</span>',
+        prog_sub: 'Modern machines, structured guidance, and flexible options for locals and travelers in Hurghada.',
+        p1_t: 'Muscle Building',
+        p1_d: 'Full range of modern resistance machines and free weights built for progressive strength and hypertrophy.',
+        p2_t: 'Cardio Zone',
+        p2_d: 'Well-maintained cardio equipment to support endurance, fat loss, and active daily conditioning.',
+        p3_t: 'Tourist Day Passes',
+        p3_d: 'Visiting Hurghada? Drop in for affordable single-session day passes with no long-term commitment.',
+        p4_t: 'Online Classes & PT',
+        p4_d: 'Custom workout plans, nutrition guidance, and ongoing follow-up—both in person and online.',
+        coach_name: 'Coach Mamdouh',
+        coach_role: 'Bodybuilding & Nutrition',
+        coach_kicker: 'Personal Guidance',
+        coach_title: 'Real Experience. Clear Results.',
+        coach_desc: 'Frequently praised by members on Google Reviews for his respect, helpfulness, and deep knowledge in bodybuilding and nutrition. Book a 1-on-1 session or start an online follow-up tailored to your goals.',
+        coach_cta: 'Book Coaching Session',
+        plans_kicker: 'Memberships & Passes',
+        plans_title: 'Choose Your <span class="gold-gradient">Option</span>',
+        plans_sub: 'Fair, value-for-money pricing. Message us on WhatsApp for current rates and offers.',
+        pl1_tag: 'For Visitors & Tourists',
+        pl1_t: 'Day Pass',
+        pl1_s: 'Flexible single-day access',
+        pl1_f1: 'Full gym & cardio access',
+        pl1_f2: 'Clean, organized facility',
+        pl1_f3: 'Free parking on site',
+        pl1_f4: 'No long-term contract',
+        pl2_badge: 'Most Popular',
+        pl2_tag: 'For Locals & Residents',
+        pl2_t: 'Monthly',
+        pl2_s: 'Consistent daily training',
+        pl2_f1: 'Unlimited access all week',
+        pl2_f2: 'All modern machines & weights',
+        pl2_f3: 'Cardio & muscle-building zone',
+        pl2_f4: 'Supportive training environment',
+        pl3_tag: 'Custom Transformation',
+        pl3_t: 'PT & Online',
+        pl3_s: '1:1 Coaching & Nutrition',
+        pl3_f1: 'Tailored workout program',
+        pl3_f2: 'Nutrition & diet guidance',
+        pl3_f3: 'In-gym or online follow-up',
+        pl3_f4: 'With Coach Mamdouh',
+        pl_btn: 'Ask Rate on WhatsApp',
+        rev_kicker: 'Verified Feedback',
+        rev_title: 'Rated <span class="gold-gradient">4.7 / 5</span> on Google',
+        rev_sub: 'Real highlights from 91 member and visitor reviews',
+        rev_lbl: 'Google Review',
+        con_kicker: 'Contact',
+        con_title: 'Ready to Train?',
+        con_sub: 'Send a quick message on WhatsApp to ask about Day Passes, monthly rates, or personal training appointments.',
+        con_phone_lbl: 'Phone & WhatsApp',
+        con_hours_lbl: 'Opening Hours',
+        con_hours_val: 'Sat–Thu: 7:00 AM – 12:30 AM<br />Fri: 2:00 PM – 8:00 PM',
+        f_name: 'Your Name',
+        f_plan: 'Interested In',
+        f_msg: 'Message (Optional)',
+        f_btn: 'Send via WhatsApp',
+        f_note: 'Opens WhatsApp directly with your message ready to send.'
+      },
+      ar: {
+        nav_home: 'الرئيسية',
+        nav_about: 'عن الجيم',
+        nav_programs: 'التدريب',
+        nav_coach: 'الكوتش',
+        nav_plans: 'الباقات',
+        nav_reviews: 'التقييمات',
+        nav_cta: 'تواصل واتساب',
+        hero_badge: 'فلورينزا، الغردقة · ★ 4.7 (91 تقييم على جوجل)',
+        hero_title: 'تمرين بنظافة.<br /><span class="gold-gradient">ونتيجة حقيقية.</span>',
+        hero_sub: 'جيم واستوديو تدريب شخصي واسع وحديث في الغردقة مجهزة بالكامل لبناء العضلات والكارديو. مفتوح طوال الأسبوع مع باقات Day Pass للزوار والسياح وتدريب شخصي مع كابتن ممدوح.',
+        hero_btn1: 'تواصل عبر واتساب',
+        hero_btn2: 'شوف الباقات والـ Day Pass',
+        stat_rating: '91 تقييم على جوجل',
+        stat_days: 'مفتوح طوال الأسبوع',
+        stat_pass: 'مناسب للزوار والسياح',
+        stat_parking: 'باركينج مجاني',
+        about_kicker: 'عن Fitness Gym',
+        about_title: 'مكان نظيف ومنظّم<br /><span class="gold-gradient">مبني للتركيز.</span>',
+        about_text: 'يقع في فلورينزا بجوار شارع عربية ثلاثين، ويتميز Fitness Gym بالنظافة العالية والأجهزة الحديثة للحديد والكارديو والأجواء المشجّعة على التمرين. سواء كنت مقيماً في الغردقة أو في زيارة قصيرة، هتلاقي كل اللي تحتاجه لتمرين قوي ومريح.',
+        feat_1: 'أجهزة حديثة لبناء العضلات',
+        feat_2: 'أجهزة كارديو متكاملة',
+        feat_3: 'نظافة عالية وتنظيم ممتاز',
+        feat_4: 'تدريب في الجيم وأونلاين',
+        hours_kicker: 'معلومات المكان',
+        hours_badge: 'مفتوح يومياً',
+        info_loc_label: 'الموقع',
+        info_loc_val: 'فلورينزا، بجوار شارع عربية ثلاثين',
+        info_week_label: 'السبت – الخميس',
+        info_fri_label: 'الجمعة',
+        info_park_label: 'الباركينج',
+        info_park_val: 'جراج وموقف مجاني متاح',
+        info_access_label: 'سهولة الوصول',
+        info_access_val: 'مدخل مهيأ للكراسي المتحركة',
+        info_cta: 'اسأل عن الأسعار والمواعيد',
+        prog_kicker: 'خيارات التدريب',
+        prog_title: 'كل اللي تحتاجه <span class="gold-gradient">للتطور</span>',
+        prog_sub: 'أجهزة حديثة، إشراف عملي، وخيارات مرنة للمقيمين والزوار في الغردقة.',
+        p1_t: 'بناء العضلات',
+        p1_d: 'تشكيلة كاملة من أجهزة المقاومة الحديثة والأوزان الحرة لزيادة القوة وبناء الكتلة العضلية.',
+        p2_t: 'منطقة الكارديو',
+        p2_d: 'أجهزة كارديو مجهزة لرفع اللياقة، حرق الدهون، وتحسين النشاط البدني اليومي.',
+        p3_t: 'Day Pass للسياح',
+        p3_d: 'في زيارة للغردقة؟ تقدر تحجز حصة يومية بسعر مناسب وبدون أي التزام طويل.',
+        p4_t: 'تدريب شخصي وأونلاين',
+        p4_d: 'خطط تمرين وتغذية مصممة لهدفك مع متابعة مستمرة في الجيم أو أونلاين.',
+        coach_name: 'كابتن ممدوح',
+        coach_role: 'كمال الأجسام والتغذية',
+        coach_kicker: 'إشراف شخصي',
+        coach_title: 'خبرة حقيقية ونتائج واضحة.',
+        coach_desc: 'يشيد المشتركون به بالاسم في تقييمات جوجل لاحترامه وتعاونه وخبرته العالية في كمال الأجسام والتغذية. احجز جلستك الفردية أو ابدأ متابعة أونلاين تناسب هدفك.',
+        coach_cta: 'احجز جلسة تدريب',
+        plans_kicker: 'الاشتراكات والباقات',
+        plans_title: 'اختر <span class="gold-gradient">الباقة المناسبة</span>',
+        plans_sub: 'قيمة ممتازة مقابل السعر. ابعتلنا على واتساب لمعرفة الأسعار الحالية والعروض.',
+        pl1_tag: 'للزوار والسياح',
+        pl1_t: 'Day Pass',
+        pl1_s: 'دخول مرن ليوم واحد',
+        pl1_f1: 'استخدام كامل للأجهزة والكارديو',
+        pl1_f2: 'مكان نظيف ومنظّم',
+        pl1_f3: 'باركينج مجاني متاح',
+        pl1_f4: 'بدون اشتراك طويل',
+        pl2_badge: 'الأكثر طلباً',
+        pl2_tag: 'للمقيمين في الغردقة',
+        pl2_t: 'اشتراك شهري',
+        pl2_s: 'تمرين يومي منتظم',
+        pl2_f1: 'دخول طوال أيام الأسبوع',
+        pl2_f2: 'كل الأجهزة والأوزان الحديثة',
+        pl2_f3: 'منطقة الكارديو وبناء العضلات',
+        pl2_f4: 'أجواء مشجعة على الالتزام',
+        pl3_tag: 'تحول مخصص لهدفك',
+        pl3_t: 'تدريب شخصي وأونلاين',
+        pl3_s: 'متابعة 1:1 وتغذية',
+        pl3_f1: 'برنامج تمرين مخصص',
+        pl3_f2: 'نظام وتوجيه غذائي',
+        pl3_f3: 'متابعة داخل الجيم أو أونلاين',
+        pl3_f4: 'مع كابتن ممدوح',
+        pl_btn: 'اسأل عن السعر واتساب',
+        rev_kicker: 'آراء العملاء',
+        rev_title: 'تقييم <span class="gold-gradient">4.7 / 5</span> على جوجل',
+        rev_sub: 'مقتطفات حقيقية من 91 تقييم للأعضاء والزوار',
+        rev_lbl: 'تقييم على جوجل',
+        con_kicker: 'تواصل معنا',
+        con_title: 'جاهز تبدأ تمرين؟',
+        con_sub: 'ابعت رسالة سريعة على واتساب للاستفسار عن الـ Day Pass، الاشتراك الشهري، أو مواعيد التدريب الشخصي.',
+        con_phone_lbl: 'الهاتف وواتساب',
+        con_hours_lbl: 'مواعيد العمل',
+        con_hours_val: 'السبت–الخميس: 7:00 صباحاً – 12:30 منتصف الليل<br />الجمعة: 2:00 ظهراً – 8:00 مساءً',
+        f_name: 'الاسم',
+        f_plan: 'مهتم بـ',
+        f_msg: 'رسالة إضافية (اختياري)',
+        f_btn: 'إرسال عبر واتساب',
+        f_note: 'يفتح تطبيق واتساب مباشرة والرسالة جاهزة للإرسال.'
+      }
+    };
+
+    let currentLang = 'en';
+    const langBtn = document.getElementById('lang-toggle');
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      langBtn.textContent = lang === 'en' ? 'العربية' : 'EN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+      });
+    }
+
+    langBtn.addEventListener('click', () => applyLang(currentLang === 'en' ? 'ar' : 'en'));
+
+    // ===== Mobile Menu =====
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // ===== Scroll Animations =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.section-fade').forEach(el => observer.observe(el));
+
+    // ===== Navbar Border on Scroll =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('border-white/10', window.scrollY > 50);
+    });
+
+    // ===== Contact Form -> Direct WhatsApp =====
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const plan = document.getElementById('f-plan').value;
+      const msg = document.getElementById('f-msg').value.trim();
+      const text = currentLang === 'ar'
+        ? `أهلاً Fitness Gym، أنا ${name}. مهتم بـ: ${plan}.${msg ? ' ' + msg : ''}`
+        : `Hello Fitness Gym, I'm ${name}. I'm interested in: ${plan}.${msg ? ' ' + msg : ''}`;
+      window.open(`https://wa.me/201011750047?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
